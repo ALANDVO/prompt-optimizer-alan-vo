@@ -48,7 +48,7 @@ export const OptimizeView: React.FC<OptimizeViewProps> = ({ onSavedToLibrary }) 
   };
 
   const handleRerun = async (item: OptimizationResponse) => {
-    if (isLoading) return;
+    if (isLoading || rerunningId !== null) return;
     setRerunningId(item.id);
     setUseAdvisoryLlm(item.llm_used);
     try {
