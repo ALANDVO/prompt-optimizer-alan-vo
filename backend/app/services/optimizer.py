@@ -170,7 +170,16 @@ async def optimize_prompt(
     orig_lines = prompt.strip().splitlines()
     opt_lines = optimized.strip().splitlines()
     diff = list(difflib.unified_diff(orig_lines, opt_lines, lineterm=""))
-    diff_summary = f"Added {len(opt_lines) - len(orig_lines)} structural lines across {strat} framework."
+    n_added = len(opt_lines) - len(orig_lines) if len(opt_lines) > len(orig_lines) else 0
+    n_removed = len(orig_lines) - len(opt_lines) if len(orig_lines) > len(opt_lines) else 0
+    if n_removed > 0 and n_added > 0:
+        diff_summary = f"Modified {n_added + n_removed} lines across {strat} framework ({n_added} added, {n_removed} removed)."
+    elif n_added > 0:
+        diff_summary = f"Added {n_added} structural lines across {strat} framework."
+    elif n_removed > 0:
+        diff_summary = f"Removed {n_removed} structural lines across {strat} framework."
+    else:
+        diff_summary = f"No structural change across {strat} framework."
 
     advisory_notes = "Deterministic rule-based transformation applied."
     llm_used = False

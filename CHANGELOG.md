@@ -1,6 +1,13 @@
 # Changelog
 
+## 1.11.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.10.0 — work-in-progress checkpoint
+
+### Fixed
+- **Diff Summary Accuracy**: Improved `diff_summary` in optimizer to accurately report added, removed, or modified lines across strategies instead of always stating "Added".
 
 Partial code published for continued development. Known issues: STATUS.md.
 
