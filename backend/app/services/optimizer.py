@@ -166,12 +166,12 @@ async def optimize_prompt(
     score_after = eval_after["overall_score"]
     improvement_delta = round(score_after - score_before, 2)
 
-    # Compute concise diff summary
+    # Compute concise diff summary from unified diff
     orig_lines = prompt.strip().splitlines()
     opt_lines = optimized.strip().splitlines()
     diff = list(difflib.unified_diff(orig_lines, opt_lines, lineterm=""))
-    n_added = len(opt_lines) - len(orig_lines) if len(opt_lines) > len(orig_lines) else 0
-    n_removed = len(orig_lines) - len(opt_lines) if len(orig_lines) > len(opt_lines) else 0
+    n_added = sum(1 for line in diff if line.startswith('+') and not line.startswith('+++'))
+    n_removed = sum(1 for line in diff if line.startswith('-') and not line.startswith('---'))
     if n_removed > 0 and n_added > 0:
         diff_summary = f"Modified {n_added + n_removed} lines across {strat} framework ({n_added} added, {n_removed} removed)."
     elif n_added > 0:
