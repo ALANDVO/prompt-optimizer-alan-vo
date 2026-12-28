@@ -1,6 +1,13 @@
 # Changelog
 
+## 1.12.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.11.0 — work-in-progress checkpoint
+
+### Fixed
+- **diff_summary Accuracy**: Fixed `n_added`/`n_removed` counting in `backend/app/services/optimizer.py` to properly count added and removed lines from `difflib.unified_diff` output instead of using net line count differences. The previous logic could never show both additions and removals simultaneously since `n_added` and `n_removed` were mutually exclusive net differences. Now correctly reports "Modified X lines across strategy (Y added, Z removed)" when both occur, or "Added N lines" / "Removed N lines" when only one type occurs.
 
 Partial code published for continued development. Known issues: STATUS.md.
 
@@ -37,19 +44,10 @@ Partial code published for continued development. Known issues: STATUS.md.
 
 ## 1.1.0 — work-in-progress checkpoint
 
-Partial code published for continued development. Known issues: STATUS.md.
-
-All notable changes to Prompt Optimizer are documented in this file.
-
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
-
-## [1.1.0] - 2026-10-15
-
 ### Added
 - **Optimization History Rerun**: "Rerun" button (↻) on each history item in the Optimization workflow to re-run a previous optimization with the same prompt, strategy, and domain settings in one click. Includes loading state during rerun.
 
-## [1.0.0] - 2026-10-08
+## 1.0.0 — work-in-progress checkpoint
 
 ### Added
 - **Domain Evaluation Engine**: Multi-dimensional scoring across 8 core heuristic dimensions (clarity, specificity, structure, constraints, output specification, role definition, examples, safety) with actionable weakness diagnosis.
